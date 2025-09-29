@@ -1,11 +1,7 @@
-export { ChatInput } from './chat-input';
-export type { ChatInputProps, ChatInputHandles } from './chat-input';
+export { AssistantChatInput } from './assistant-chat-input';
+export { AssistantThread } from './assistant-thread';
+export { AIAssistantPage } from './ai-assistant-page';
 
-export { Message } from './message';
-export type { MessageProps, Message as MessageType } from './message';
-
-export { Thread } from './thread';
-export type { ThreadProps } from './thread';
-
-export { AIAssistant } from './ai-assistant';
-export type { AIAssistantProps } from './ai-assistant';
+export type { AssistantChatInputProps } from './assistant-chat-input';
+export type { AssistantThreadProps, Message } from './assistant-thread';
+export type { AIAssistantPageProps } from './ai-assistant-page';

@@ -18,12 +18,12 @@ export interface AIAssistantProps {
 export function AIAssistant({
   className,
   onMessage,
-  placeholder = "Ask me anything...",
-  title = "AI Assistant",
-  maxHeight = "70vh",
+  placeholder = 'Ask me anything...',
+  title = 'AI Assistant',
+  maxHeight = '70vh',
   showHeader = true,
   autoFocus = true,
-  disabled = false
+  disabled = false,
 }: AIAssistantProps) {
   const [messages, setMessages] = useState<MessageType[]>([]);
   const [loading, setLoading] = useState(false);
@@ -39,43 +39,55 @@ export function AIAssistant({
     "Thanks for asking! Here's some information that might be helpful:",
   ];
 
-  const handleSubmit = useCallback(async (messageContent: string) => {
-    if (!messageContent.trim() || loading) return;
+  const handleSubmit = useCallback(
+    async (messageContent: string) => {
+      if (!messageContent.trim() || loading) return;
 
-    // Add user message
-    const userMessage: MessageType = {
-      id: `user-${Date.now()}`,
-      content: messageContent,
-      role: 'user',
-      timestamp: new Date(),
-      status: 'sent'
-    };
-
-    setMessages(prev => [...prev, userMessage]);
-    setLoading(true);
-
-    // Call external handler if provided
-    if (onMessage) {
-      onMessage(messageContent);
-    }
-
-    // Simulate AI response (replace with actual API call)
-    setTimeout(() => {
-      const randomResponse = sampleResponses[Math.floor(Math.random() * sampleResponses.length)];
-      
-      const assistantMessage: MessageType = {
-        id: `assistant-${Date.now()}`,
-        content: randomResponse + "\\n\\nThis is a **design-only** demo of the AI assistant interface. In a real implementation, this would connect to an actual AI service.",
-        role: 'assistant',
+      // Add user message
+      const userMessage: MessageType = {
+        id: `user-${Date.now()}`,
+        content: messageContent,
+        role: 'user',
         timestamp: new Date(),
         status: 'sent',
-        thinking: Math.random() > 0.7 ? "Let me process your request and provide the best possible response..." : undefined
       };
 
-      setMessages(prev => [...prev, assistantMessage]);
-      setLoading(false);
-    }, 1000 + Math.random() * 2000); // Random delay between 1-3 seconds
-  }, [loading, onMessage]);
+      setMessages((prev) => [...prev, userMessage]);
+      setLoading(true);
+
+      // Call external handler if provided
+      if (onMessage) {
+        onMessage(messageContent);
+      }
+
+      // Simulate AI response (replace with actual API call)
+      setTimeout(
+        () => {
+          const randomResponse =
+            sampleResponses[Math.floor(Math.random() * sampleResponses.length)];
+
+          const assistantMessage: MessageType = {
+            id: `assistant-${Date.now()}`,
+            content:
+              randomResponse +
+              '\\n\\nThis is a **design-only** demo of the AI assistant interface. In a real implementation, this would connect to an actual AI service.',
+            role: 'assistant',
+            timestamp: new Date(),
+            status: 'sent',
+            thinking:
+              Math.random() > 0.7
+                ? 'Let me process your request and provide the best possible response...'
+                : undefined,
+          };
+
+          setMessages((prev) => [...prev, assistantMessage]);
+          setLoading(false);
+        },
+        1000 + Math.random() * 2000,
+      ); // Random delay between 1-3 seconds
+    },
+    [loading, onMessage],
+  );
 
   const handleClearThread = useCallback(() => {
     setMessages([]);
@@ -85,7 +97,7 @@ export function AIAssistant({
   const hasMessages = messages.length > 0;
 
   return (
-    <div className={cn("flex flex-col gap-4 w-full", className)}>
+    <div className={cn('flex flex-col gap-4 w-full', className)}>
       {/* Thread/Messages */}
       <Thread
         messages={messages}

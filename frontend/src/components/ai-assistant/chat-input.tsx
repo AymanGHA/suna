@@ -1,6 +1,11 @@
 'use client';
 
-import React, { useState, useRef, forwardRef, useImperativeHandle } from 'react';
+import React, {
+  useState,
+  useRef,
+  forwardRef,
+  useImperativeHandle,
+} from 'react';
 import { Send, Loader2, Paperclip, Mic, MicOff } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -29,7 +34,7 @@ export const ChatInput = forwardRef<ChatInputHandles, ChatInputProps>(
   (
     {
       onSubmit,
-      placeholder = "Type your message here...",
+      placeholder = 'Type your message here...',
       disabled = false,
       loading = false,
       className,
@@ -39,9 +44,10 @@ export const ChatInput = forwardRef<ChatInputHandles, ChatInputProps>(
       showAttachments = true,
       showVoice = true,
     },
-    ref
+    ref,
   ) => {
-    const isControlled = controlledValue !== undefined && controlledOnChange !== undefined;
+    const isControlled =
+      controlledValue !== undefined && controlledOnChange !== undefined;
     const [uncontrolledValue, setUncontrolledValue] = useState('');
     const [isRecording, setIsRecording] = useState(false);
     const textareaRef = useRef<HTMLTextAreaElement>(null);
@@ -66,7 +72,7 @@ export const ChatInput = forwardRef<ChatInputHandles, ChatInputProps>(
       if (!value.trim() || disabled || loading) return;
 
       onSubmit(value.trim());
-      
+
       if (!isControlled) {
         setUncontrolledValue('');
       }
@@ -116,7 +122,7 @@ export const ChatInput = forwardRef<ChatInputHandles, ChatInputProps>(
     }, [autoFocus]);
 
     return (
-      <div className={cn("w-full max-w-4xl mx-auto", className)}>
+      <div className={cn('w-full max-w-4xl mx-auto', className)}>
         <Card className="shadow-sm border-border/50">
           <CardContent className="p-3">
             <form onSubmit={handleSubmit} className="flex flex-col gap-3">
@@ -130,16 +136,16 @@ export const ChatInput = forwardRef<ChatInputHandles, ChatInputProps>(
                     placeholder={placeholder}
                     disabled={disabled || loading}
                     className={cn(
-                      "w-full resize-none rounded-lg border border-input bg-background px-3 py-2",
-                      "text-sm placeholder:text-muted-foreground",
-                      "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
-                      "disabled:cursor-not-allowed disabled:opacity-50",
-                      "min-h-[40px] max-h-[120px]"
+                      'w-full resize-none rounded-lg border border-input bg-background px-3 py-2',
+                      'text-sm placeholder:text-muted-foreground',
+                      'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
+                      'disabled:cursor-not-allowed disabled:opacity-50',
+                      'min-h-[40px] max-h-[120px]',
                     )}
                     rows={1}
                   />
                 </div>
-                
+
                 <div className="flex items-center gap-1">
                   {showAttachments && (
                     <>
@@ -165,7 +171,7 @@ export const ChatInput = forwardRef<ChatInputHandles, ChatInputProps>(
                       />
                     </>
                   )}
-                  
+
                   {showVoice && (
                     <Button
                       type="button"
@@ -174,14 +180,19 @@ export const ChatInput = forwardRef<ChatInputHandles, ChatInputProps>(
                       onClick={handleVoiceRecording}
                       disabled={disabled || loading}
                       className={cn(
-                        "h-9 w-9",
-                        isRecording && "bg-red-100 text-red-600 dark:bg-red-950 dark:text-red-400"
+                        'h-9 w-9',
+                        isRecording &&
+                          'bg-red-100 text-red-600 dark:bg-red-950 dark:text-red-400',
                       )}
                     >
-                      {isRecording ? <MicOff className="h-4 w-4" /> : <Mic className="h-4 w-4" />}
+                      {isRecording ? (
+                        <MicOff className="h-4 w-4" />
+                      ) : (
+                        <Mic className="h-4 w-4" />
+                      )}
                     </Button>
                   )}
-                  
+
                   <Button
                     type="submit"
                     size="icon"
@@ -201,7 +212,7 @@ export const ChatInput = forwardRef<ChatInputHandles, ChatInputProps>(
         </Card>
       </div>
     );
-  }
+  },
 );
 
 ChatInput.displayName = 'ChatInput';

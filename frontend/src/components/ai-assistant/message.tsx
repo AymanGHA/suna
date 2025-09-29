@@ -28,11 +28,11 @@ export interface MessageProps {
   className?: string;
 }
 
-export function Message({ 
-  message, 
-  showAvatar = true, 
+export function Message({
+  message,
+  showAvatar = true,
   showTimestamp = true,
-  className 
+  className,
 }: MessageProps) {
   const [copied, setCopied] = React.useState(false);
   const isUser = message.role === 'user';
@@ -49,50 +49,65 @@ export function Message({
   };
 
   return (
-    <div className={cn(
-      "flex gap-3 group",
-      isUser && "flex-row-reverse",
-      className
-    )}>
+    <div
+      className={cn(
+        'flex gap-3 group',
+        isUser && 'flex-row-reverse',
+        className,
+      )}
+    >
       {/* Avatar */}
       {showAvatar && (
         <div className="flex-shrink-0">
           <Avatar className="h-8 w-8">
-            <AvatarFallback className={cn(
-              "text-xs font-medium",
-              isUser && "bg-primary text-primary-foreground",
-              isAssistant && "bg-muted"
-            )}>
-              {isUser ? <User className="h-4 w-4" /> : <Bot className="h-4 w-4" />}
+            <AvatarFallback
+              className={cn(
+                'text-xs font-medium',
+                isUser && 'bg-primary text-primary-foreground',
+                isAssistant && 'bg-muted',
+              )}
+            >
+              {isUser ? (
+                <User className="h-4 w-4" />
+              ) : (
+                <Bot className="h-4 w-4" />
+              )}
             </AvatarFallback>
           </Avatar>
         </div>
       )}
 
       {/* Message Content */}
-      <div className={cn(
-        "flex flex-col gap-1 flex-1 max-w-[80%]",
-        isUser && "items-end"
-      )}>
+      <div
+        className={cn(
+          'flex flex-col gap-1 flex-1 max-w-[80%]',
+          isUser && 'items-end',
+        )}
+      >
         {/* Message Header */}
-        <div className={cn(
-          "flex items-center gap-2 text-xs text-muted-foreground",
-          isUser && "flex-row-reverse"
-        )}>
-          <span className="font-medium">
-            {isUser ? "You" : "AI Assistant"}
-          </span>
+        <div
+          className={cn(
+            'flex items-center gap-2 text-xs text-muted-foreground',
+            isUser && 'flex-row-reverse',
+          )}
+        >
+          <span className="font-medium">{isUser ? 'You' : 'AI Assistant'}</span>
           {showTimestamp && (
             <span>
               {formatDistanceToNow(message.timestamp, { addSuffix: true })}
             </span>
           )}
           {message.status && (
-            <Badge variant={
-              message.status === 'error' ? 'destructive' : 
-              message.status === 'sending' ? 'secondary' : 
-              'default'
-            } className="text-xs">
+            <Badge
+              variant={
+                message.status === 'error'
+                  ? 'destructive'
+                  : message.status === 'sending'
+                    ? 'secondary'
+                    : 'default'
+              }
+              className="text-xs"
+            >
               {message.status}
             </Badge>
           )}
@@ -113,17 +128,21 @@ export function Message({
         )}
 
         {/* Main Message */}
-        <Card className={cn(
-          "relative group/message",
-          isUser && "bg-primary text-primary-foreground",
-          isAssistant && "bg-card"
-        )}>
+        <Card
+          className={cn(
+            'relative group/message',
+            isUser && 'bg-primary text-primary-foreground',
+            isAssistant && 'bg-card',
+          )}
+        >
           <CardContent className="p-4">
-            <div className={cn(
-              "prose prose-sm max-w-none break-words",
-              isUser && "prose-invert",
-              isAssistant && "dark:prose-invert"
-            )}>
+            <div
+              className={cn(
+                'prose prose-sm max-w-none break-words',
+                isUser && 'prose-invert',
+                isAssistant && 'dark:prose-invert',
+              )}
+            >
               {isUser ? (
                 <p className="m-0 whitespace-pre-wrap">{message.content}</p>
               ) : (
@@ -131,12 +150,16 @@ export function Message({
                   remarkPlugins={[remarkGfm]}
                   className="m-0"
                   components={{
-                    p: ({ children }) => <p className="m-0 mb-2 last:mb-0">{children}</p>,
+                    p: ({ children }) => (
+                      <p className="m-0 mb-2 last:mb-0">{children}</p>
+                    ),
                     code: ({ children, className }) => (
-                      <code className={cn(
-                        "relative rounded bg-muted px-[0.3rem] py-[0.2rem] font-mono text-sm font-medium",
-                        className
-                      )}>
+                      <code
+                        className={cn(
+                          'relative rounded bg-muted px-[0.3rem] py-[0.2rem] font-mono text-sm font-medium',
+                          className,
+                        )}
+                      >
                         {children}
                       </code>
                     ),
@@ -158,8 +181,9 @@ export function Message({
               size="icon"
               onClick={handleCopy}
               className={cn(
-                "absolute top-2 right-2 h-6 w-6 opacity-0 group-hover/message:opacity-100 transition-opacity",
-                isUser && "text-primary-foreground hover:bg-primary-foreground/10"
+                'absolute top-2 right-2 h-6 w-6 opacity-0 group-hover/message:opacity-100 transition-opacity',
+                isUser &&
+                  'text-primary-foreground hover:bg-primary-foreground/10',
               )}
             >
               {copied ? (

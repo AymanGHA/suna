@@ -26,11 +26,11 @@ export function Thread({
   loading = false,
   className,
   showHeader = true,
-  title = "AI Assistant Chat",
+  title = 'AI Assistant Chat',
   onClearThread,
   autoScroll = true,
-  maxHeight = "600px",
-  emptyStateMessage = "Start a conversation with the AI assistant..."
+  maxHeight = '600px',
+  emptyStateMessage = 'Start a conversation with the AI assistant...',
 }: ThreadProps) {
   const scrollAreaRef = useRef<HTMLDivElement>(null);
   const bottomRef = useRef<HTMLDivElement>(null);
@@ -42,7 +42,8 @@ export function Thread({
 
   const handleScroll = (event: React.UIEvent<HTMLDivElement>) => {
     const element = event.currentTarget;
-    const isNearBottom = element.scrollHeight - element.scrollTop - element.clientHeight < 100;
+    const isNearBottom =
+      element.scrollHeight - element.scrollTop - element.clientHeight < 100;
     setShowScrollButton(!isNearBottom && messages.length > 0);
   };
 
@@ -88,7 +89,10 @@ export function Thread({
   );
 
   return (
-    <Card className={cn("flex flex-col", className)} style={{ height: maxHeight }}>
+    <Card
+      className={cn('flex flex-col', className)}
+      style={{ height: maxHeight }}
+    >
       {showHeader && (
         <CardHeader className="flex-shrink-0 pb-3">
           <div className="flex items-center justify-between">
@@ -114,7 +118,7 @@ export function Thread({
       )}
 
       <CardContent className="flex-1 p-0 relative overflow-hidden">
-        <ScrollArea 
+        <ScrollArea
           ref={scrollAreaRef}
           className="h-full px-6 pb-6"
           onScrollCapture={handleScroll}
